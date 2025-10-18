@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Helping Hands Foundation</title>
+    <meta name="description" content="Helping Hands Foundation — community outreach, volunteer opportunities, and donations to support families in need." />
+    <style>
+        :root{
+            --accent:#2563eb; /* brighter, professional blue */
+            --muted:#6b7280;
+            --bg:#f6f8fb;
+            --card:rgba(255,255,255,0.95);
+            --text:#0f172a;
+            --radius:14px;
+            --container-width:1100px;
+            font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+            -webkit-font-smoothing:antialiased;
+            -moz-osx-font-smoothing:grayscale;
+        }
+
+        /* background image with subtle overlay for legibility */
+        body{
+            min-height:100vh;
+            margin:0;
+            background-color:var(--bg);
+            background-image:linear-gradient(rgba(6,8,15,0.06), rgba(6,8,15,0.06)), url('./WhatsApp Image 2025-10-17 at 03.53.23_3da7bbd4.jpg');
+            background-size:cover;
+            background-position:center;
+            color:var(--text);
+            line-height:1.45;
+        }
+
+        .container{
+            max-width:var(--container-width);
+            margin:40px auto;
+            padding:28px;
+            backdrop-filter:blur(6px);
+        }
+
+        header{
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:20px;
+            padding:10px 6px;
+            margin-bottom:12px;
+        }
+
+        .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit}
+        .logo img{width:56px;height:56px;border-radius:10px;object-fit:cover;display:block}
+        .brand .title{font-weight:800;font-size:18px;line-height:1}
+        .brand .tag{font-size:12px;color:var(--accent);font-weight:700}
+
+        nav a{margin-left:14px;color:var(--muted);text-decoration:none;font-weight:700;font-size:14px}
+        nav a:hover{color:var(--text);text-decoration:underline}
+
+        .hero{display:grid;grid-template-columns:1fr;gap:20px;margin-top:6px}
+        .card{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(2,6,23,0.12)}
+
+        h1{margin:0;font-size:30px;letter-spacing:-0.2px}
+        p.lead{color:var(--muted);margin:10px 0 0;font-size:15px}
+
+        .cta{display:flex;gap:12px;margin-top:16px}
+        .btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:800;box-shadow:0 8px 20px rgba(37,99,235,0.12);transition:transform .16s ease,box-shadow .16s ease}
+        .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(37,99,235,0.16)}
+        .btn.alt{background:#fff;color:var(--accent);border:1px solid rgba(37,99,235,0.12);box-shadow:none}
+
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+        .program{padding:16px;border-radius:12px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid rgba(2,6,23,0.05)}
+        .program h3{margin:0 0 8px}
+
+        ul{margin:8px 0 0;padding-left:18px;color:var(--muted)}
+
+        form{display:grid;gap:10px}
+        label{font-weight:700;font-size:13px;color:var(--text)}
+        input,textarea,select{padding:12px;border-radius:10px;border:1px solid rgba(15,23,42,0.06);width:100%;box-sizing:border-box}
+        input:focus,textarea:focus,select:focus{outline:3px solid rgba(37,99,235,0.12);border-color:var(--accent)}
+
+        .contact-info{margin-bottom:12px;color:var(--muted);font-size:15px}
+        .contact-info p{margin:6px 0}
+        .contact-info a{color:var(--accent);text-decoration:none;font-weight:700}
+
+        footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center;padding:18px 8px;border-top:1px solid rgba(2,6,23,0.04)}
+
+        @media(min-width:840px){.hero{grid-template-columns:1fr 380px}}
+
+        /* Gallery */
+        .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:12px}
+        .gallery a{display:block;border-radius:10px;overflow:hidden;border:1px solid rgba(2,6,23,0.06);background:#fff}
+        .gallery img{width:100%;height:140px;object-fit:cover;display:block;transition:transform .22s ease,box-shadow .22s ease}
+        .gallery a:hover img{transform:scale(1.04);box-shadow:0 10px 24px rgba(2,6,23,0.12)}
+
+        /* Modal */
+        .modal{display:none;position:fixed;inset:0;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);z-index:1000}
+        .modal[aria-hidden="false"]{display:flex}
+        .modal-dialog{background:var(--card);padding:20px;border-radius:12px;max-width:520px;width:92%;box-shadow:0 18px 50px rgba(2,6,23,0.24)}
+        .modal-dialog h3{margin:0 0 8px}
+        .modal-dialog p{color:var(--muted);margin:6px 0 14px}
+
+        /* small screens tweak */
+        @media(max-width:520px){
+            .brand .title{font-size:16px}
+            .cta{flex-direction:column}
+            .btn{width:100%}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a class="brand" href="#" aria-label="Helping Hands Foundation home">
+                <div class="logo" aria-hidden="true"><img src="WhatsApp Image 2025-10-17 at 03.53.23_3da7bbd4.jpg" style="width:56px;height:56px;border-radius:5px;"></div>
+                <div>
+                    <div style="font-weight:800">Helping-Hands Foundation</div>
+                    <div style="font-size:12px;
+                    color:rgb(135, 216, 5)">Together let's fight inequality to end poverty and injustice</div>
+                </div>
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="#programs">Programs</a>
+                <a href="#volunteer">Volunteer</a>
+                <a href="#donate">Donate</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <main class="hero" role="main">
+            <section class="card" aria-labelledby="mission-heading">
+                <h1 id="mission-heading">Our mission: Support the vulnerable</h1>
+                <p class="lead">Helping Hands Foundation connects volunteers with Charity Homes, providing emergency relief, food support, and educational resources to build resilient communities.</p>
+                <div class="cta" role="group" aria-label="Primary actions">
+                    <button class="btn" id="donateBtn">Donate</button>
+                    <button class="btn alt" id="volunteerBtn">Become a Volunteer</button>
+                </div>
+
+                <div class="grid" id="programs" aria-labelledby="programs-heading" style="margin-top:18px">
+                    <article class="program" aria-labelledby="p1">
+                        <h3 id="p1">Emergency Relief</h3>
+                        <p class="lead">Rapid support for families facing housing, health, or disaster emergencies.</p>
+                        <ul>
+                            <li>Short-term shelter assistance</li>
+                            <li>Basic needs grants</li>
+                        </ul>
+                    </article>
+
+                    <article class="program" aria-labelledby="p2">
+                        <h3 id="p2">Weekly Contributions</h3>
+                        <p class="lead">An amount of GH₵5 is contributed weekly to support Charity homes in need at the end of every year.</p>
+                        <ul>
+                            <li>Weekly GH₵5 contributions pooled for Charity Homes</li>
+                            <li>Year-end distributions of food and essential supplies</li>
+                        </ul>
+                    </article>
+
+                    <article class="program" aria-labelledby="p3">
+                        <h3 id="p3">Education & Youth</h3>
+                        <p class="lead">We support young people through mentoring, school-supply drives, and youth workshops as we expand our education initiatives.</p>
+                        <ul>
+                            <li>Mentoring & guidance</li>
+                            <li>School supplies & workshops</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <aside class="card" aria-labelledby="support-heading">
+                <h2 id="support-heading">Support & Connect</h2>
+
+                <section id="donate" aria-labelledby="donate-heading">
+                    <h3 id="donate-heading">Make a Donation</h3>
+                    <p class="lead">One-time or recurring donations fund program delivery and immediate assistance.</p>
+                    <form id="donateForm" onsubmit="return false" aria-label="Donation form">
+                        <label for="amount">Donation amount (GH₵)</label>
+                        <input id="amount" name="amount" type="number" min="5" step="1" value="25" required />
+                        <label for="frequency">Frequency</label>
+                        <select id="frequency" name="frequency">
+                            <option value="once">One-time</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                        <label>Payment method</label>
+                        <div class="payment-methods" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+                            <label style="font-weight:700;display:flex;align-items:center;gap:8px"><input type="radio" name="method" value="momo" id="method-momo"> MTN MoMo <span id="badge-momo" style="font-size:12px;color:#0f5132;background:#d1fae5;padding:4px 6px;border-radius:6px;margin-left:6px;display:none">Configured</span></label>
+                            <label style="font-weight:700;display:flex;align-items:center;gap:8px"><input type="radio" name="method" value="telecel" id="method-telecel"> Telecel Cash <span id="badge-telecel" style="font-size:12px;color:#0f5132;background:#d1fae5;padding:4px 6px;border-radius:6px;margin-left:6px;display:none">Configured</span></label>
+                            <label style="font-weight:700;display:flex;align-items:center;gap:8px"><input type="radio" name="method" value="card" id="method-card" checked> Credit Card <span id="badge-card" style="font-size:12px;color:#0f5132;background:#d1fae5;padding:4px 6px;border-radius:6px;margin-left:6px;display:none">Configured</span></label>
+                        </div>
+                        <div style="margin-top:8px;font-size:13px;color:var(--muted)">You can use any of the methods above. Replace the demo links in the script with your provider URLs to enable real payments.</div>
+                        <button class="btn" type="submit">Continue to Payment</button>
+                    </form>
+                </section>
+
+                <hr style="margin:12px 0;border:none;border-top:1px solid #eef2f7" />
+
+                <section id="volunteer" aria-labelledby="volunteer-heading">
+                    <h3 id="volunteer-heading">Volunteer</h3>
+                    <p class="lead">Join our volunteers for events, distributions, and mentoring.</p>
+                    <form id="volForm" onsubmit="return false" aria-label="Volunteer sign-up">
+                        <label for="vname">Full name</label>
+                        <input id="vname" name="name" type="text" required />
+                        <label for="vemail">Email</label>
+                        <input id="vemail" name="email" type="email" required />
+                        <label for="vinterest">Areas of interest</label>
+                        <select id="vinterest" name="interest">
+                            <option>Food distribution</option>
+                            <option>School-supply</option>
+                            <option>Event support</option>
+                            <option>Fundraising</option>
+                        </select>
+                        <button class="btn alt" type="submit">Sign Up</button>
+                    </form>
+                </section>
+            </aside>
+        </main>
+
+        <section class="card" id="contact" aria-labelledby="contact-heading" style="margin-top:18px">
+            <h2 id="contact-heading">Contact</h2>
+            <p class="lead">Questions? Reach out — we aim to respond within 2 business days.</p>
+            <div class="contact-info" aria-label="Primary contact">
+                <p><strong>Contact person:</strong> <strong style="font-size: small;">Abigail Amponsah</strong></p>
+                <p><strong>Phone:</strong> <a href="tel:+233552885105">0552885105</a></p>
+                <p><strong>Email:</strong> <a href="mailto:twumasid030@gmail.com">twumasid030@gmail.com</a></p>
+            </div>
+            <form id="contactForm" action="https://formsubmit.co/twumasid030@gmail.com" method="POST" aria-label="Contact form">
+                <!-- Using Formsubmit.co to email submissions directly to twumasid030@gmail.com
+                     You'll receive a verification email from Formsubmit — confirm it to start receiving messages. -->
+                <input type="hidden" name="_subject" value="New contact from Helping Hands website">
+                <input type="hidden" name="_captcha" value="false">
+                <label for="cname">Name</label>
+                <input id="cname" name="name" type="text" required />
+                <label for="cemail">Email</label>
+                <input id="cemail" name="email" type="email" required />
+                <label for="cmessage">Message</label>
+                <textarea id="cmessage" name="message" rows="4" required></textarea>
+                <button class="btn" type="submit">Send Message</button>
+            </form>
+        </section>
+
+        <section class="card" id="maiden-trip" aria-labelledby="maiden-heading" style="margin-top:18px">
+            <h2 id="maiden-heading">Maiden Trip — King Jesus Charity Home</h2>
+            <p class="lead">Our first outreach visit to King Jesus Charity Home was a heartfelt success. Volunteers distributed food, clothing, and school supplies, spent time with the children, and shared messages of hope. Thank you to everyone who donated and joined us — your contributions made this possible.</p>
+            <div class="gallery" aria-label="Maiden trip photos">
+                <a href="WhatsApp Image 2025-10-17 at 05.15.15_e9e81302.jpg" target="_blank" rel="noopener">
+                    <img src="WhatsApp Image 2025-10-17 at 05.15.15_e9e81302.jpg" alt="Volunteers with children at King Jesus Charity Home">
+                </a>
+                <a href="WhatsApp Image 2025-10-17 at 05.15.15_b24989ab.jpg" target="_blank" rel="noopener">
+                    <img src="WhatsApp Image 2025-10-17 at 05.15.15_b24989ab.jpg" alt="Donations being handed out">
+                </a>
+                <a href="WhatsApp Image 2025-10-17 at 05.15.14_74e9bfb6.jpg" target="_blank" rel="noopener">
+                    <img src="WhatsApp Image 2025-10-17 at 05.15.14_74e9bfb6.jpg" alt="Group photo of volunteers">
+                </a>
+                <a href="WhatsApp Image 2025-10-17 at 05.15.14_43f3ac03.jpg" target="_blank" rel="noopener">
+                    <img src="WhatsApp Image 2025-10-17 at 05.15.14_43f3ac03.jpg" alt="Smiling children at the home">
+                </a>
+                <a href="WhatsApp Image 2025-10-17 at 05.15.13_081f446d.jpg" target="_blank" rel="noopener">
+                    <img src="WhatsApp Image 2025-10-17 at 05.15.13_081f446d.jpg" alt="Volunteers preparing packages">
+                </a>
+                <a href="WhatsApp Image 2025-10-17 at 05.15.12_090af90a.jpg" target="_blank" rel="noopener">
+                    <img src="WhatsApp Image 2025-10-17 at 05.15.12_090af90a.jpg" alt="Children playing together">
+                </a>
+                <a href="WhatsApp Image 2025-10-17 at 05.15.09_7bcdb603.jpg" target="_blank" rel="noopener">
+                    <img src="WhatsApp Image 2025-10-17 at 05.15.09_7bcdb603.jpg" alt="Volunteers unloading supplies">
+                </a>
+                <a href="WhatsApp Image 2025-10-17 at 03.53.23_3da7bbd4.jpg" target="_blank" rel="noopener">
+                    <img src="WhatsApp Image 2025-10-17 at 03.53.23_3da7bbd4.jpg" alt="Helping Hands logo and group">
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <div>Helping Hands Foundation • <a href="https://maps.app.goo.gl/F1Mi6dAaJerS31aBA?g_st=ipc" target="_blank" rel="noopener">Dekyemso</a> • <a href="tel:+233552885105">055 288 5105</a> • <a href="mailto:twumasid030@gmail.com">twumasid030@gmail.com</a></div>
+            <div style="margin-top:8px">© <span id="year"></span> Helping Hands Foundation. All rights reserved.</div>
+        </footer>
+    </div>
+    <script>
+        // Basic client-side interactions (no backend). Replace with integrations as needed.
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function showAlert(msg){
+            // accessible temporary alert
+            const a = document.createElement('div');
+            a.role = 'status';
+            a.style.position='fixed';
+            a.style.right='16px';
+            a.style.bottom='16px';
+            a.style.padding='12px 16px';
+            a.style.background='#0f172a';
+            a.style.color='#fff';
+            a.style.borderRadius='8px';
+            a.style.boxShadow='0 6px 18px rgba(15,23,42,.2)';
+            a.textContent = msg;
+            document.body.appendChild(a);
+            setTimeout(()=>a.remove(),4000);
+        }
+
+        document.getElementById('donateBtn').addEventListener('click', ()=> {
+            document.getElementById('amount').focus();
+            showAlert('Select an amount to continue to payment.');
+        });
+
+        document.getElementById('volunteerBtn').addEventListener('click', ()=> {
+            document.getElementById('vname').focus();
+            showAlert('Thanks for your interest! Fill the form to join our volunteers.');
+        });
+
+    // Configuration: set PAYMENT_LINKS to your payment provider checkout URLs for each method.
+    // Replace the demo links below with your real provider checkout/session URLs.
+    // NOTE: For production you should create a secure server-side session (recommended for Stripe/Paystack/Flutterwave).
+    const PAYMENT_LINKS = {
+        // Demo/test links (replace these with your real checkout/session links)
+        momo: 'https://example.com/demo/momo_checkout',
+        telecel: 'https://example.com/demo/telecel_checkout',
+        card: 'https://example.com/demo/card_checkout'
+    };
+
+    // Mark which methods are configured and auto-select the first available one
+    (function markConfiguredMethods(){
+        const methods = ['momo','telecel','card'];
+        for(const m of methods){
+            const badge = document.getElementById('badge-' + m);
+            const radio = document.getElementById('method-' + m);
+            if(PAYMENT_LINKS[m]){
+                if(badge) badge.style.display = '';
+            } else {
+                if(badge) badge.style.display = 'none';
+            }
+        }
+        // auto-select the first configured method (if any)
+        const first = methods.find(m=>Boolean(PAYMENT_LINKS[m]));
+        if(first){
+            const r = document.getElementById('method-' + first);
+            if(r) r.checked = true;
+        }
+    })();
+
+        // simple validation feedback and donate redirect handling
+        // Note: contactForm posts directly to the configured email endpoint, so we don't intercept it here.
+        ['donateForm','volForm'].forEach(id=>{
+            const f = document.getElementById(id);
+            f.addEventListener('submit', (e)=>{
+                e.preventDefault();
+                if(!f.checkValidity()){
+                    showAlert('Please complete required fields.');
+                    return;
+                }
+                if(id === 'donateForm'){
+                    // open confirmation modal which offers demo or real payment when configured
+                    const modal = document.getElementById('donateModal');
+                    const proceedBtn = document.getElementById('modalProceed');
+                    const demoBtn = document.getElementById('modalDemo');
+                    modal.setAttribute('aria-hidden','false');
+                    // toggle proceed visibility
+                    // determine which payment method is selected and if a link exists for it
+                    const method = document.querySelector('input[name="method"]:checked')?.value || 'card';
+                    const hasLink = Boolean(PAYMENT_LINKS[method]);
+                    if(hasLink){
+                        proceedBtn.style.display = '';
+                        proceedBtn.dataset.method = method;
+                    } else {
+                        proceedBtn.style.display = 'none';
+                        proceedBtn.dataset.method = '';
+                    }
+                    // store form id on modal for later use
+                    modal.dataset.formId = id;
+                    return;
+                }
+                showAlert('Thank you — form submitted (demo).');
+                f.reset();
+            });
+        });
+
+        // Modal buttons
+        const modal = document.getElementById('donateModal');
+        document.getElementById('modalCancel').addEventListener('click', ()=>{
+            modal.setAttribute('aria-hidden','true');
+        });
+        document.getElementById('modalDemo').addEventListener('click', ()=>{
+            modal.setAttribute('aria-hidden','true');
+            showAlert('Thank you — donation simulated (demo).');
+            const f = document.getElementById(modal.dataset.formId);
+            if(f) f.reset();
+        });
+        document.getElementById('modalProceed').addEventListener('click', async ()=>{
+            const btn = document.getElementById('modalProceed');
+            const method = btn.dataset.method || document.querySelector('input[name="method"]:checked')?.value || 'card';
+            // Map method to server endpoint names
+            const endpointMap = { momo: 'momo', telecel: 'telecel', card: 'flutterwave' };
+            const endpoint = endpointMap[method] || 'flutterwave';
+            const amountVal = Number(document.getElementById('amount').value || 25);
+            const frequency = document.getElementById('frequency').value || 'once';
+            showAlert('Creating payment...');
+            try{
+                const res = await fetch('/checkout/' + endpoint, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ amount: amountVal, frequency, email: document.getElementById('cemail')?.value || undefined, fullname: document.getElementById('cname')?.value || undefined })
+                });
+                const data = await res.json();
+                if(data && data.url){
+                    showAlert('Redirecting to payment provider...');
+                    window.location.href = data.url;
+                } else {
+                    showAlert('Payment creation failed — running demo.');
+                    const modal = document.getElementById('donateModal');
+                    modal.setAttribute('aria-hidden','true');
+                }
+            }catch(err){
+                console.error(err);
+                showAlert('Payment request failed — try again later.');
+            }
+        });
+    </script>
+    <!-- Donation confirmation modal -->
+    <div class="modal" id="donateModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="donate-modal-title">
+        <div class="modal-dialog">
+            <h3 id="donate-modal-title">Confirm donation</h3>
+            <p id="donate-modal-desc">You're about to continue to payment. In demo mode this will simulate a payment. You can proceed with a real payment if a provider is configured.</p>
+            <div style="display:flex;gap:10px;justify-content:flex-end">
+                <button class="btn alt" id="modalCancel">Cancel</button>
+                <button class="btn" id="modalDemo">Simulate Payment</button>
+                <button class="btn" id="modalProceed" style="display:none">Proceed to Payment</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
